@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceChef</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f5efe6;
+      --bg2: #ede4d6;
+      --card: #fffdf9;
+      --accent: #c8552a;
+      --accent2: #a8431f;
+      --olive: #5a6e2a;
+      --text: #1a1208;
+      --text2: #5a4030;
+      --text3: #9a7860;
+      --border: #e0cdb8;
+      --shadow: 0 2px 16px rgba(44, 31, 14, 0.07);
+      --shadow-lg: 0 8px 40px rgba(44, 31, 14, 0.13);
+      --radius: 18px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 50px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(200, 85, 42, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: 'DM Sans', sans-serif;
+      background: white;
+      border: 1.5px solid #e0d0c0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-size: 14px;
+      width: 100%;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 85, 42, 0.08);
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0.8);
+        opacity: 1
+      }
+
+      100% {
+        transform: scale(2.6);
+        opacity: 0
+      }
+    }
+
+    @keyframes wave {
+
+      0%,
+      100% {
+        height: 6px
+      }
+
+      50% {
+        height: 22px
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .fade-up-1 {
+      animation: fadeUp 0.45s 0.08s ease both;
+    }
+
+    .fade-up-2 {
+      animation: fadeUp 0.45s 0.16s ease both;
+    }
+
+    .fade-up-3 {
+      animation: fadeUp 0.45s 0.24s ease both;
+    }
+
+    .fade-up-4 {
+      animation: fadeUp 0.45s 0.32s ease both;
+    }
+
+    .rc-0 {
+      background: #c8552a;
+    }
+
+    .rc-1 {
+      background: #b07820;
+    }
+
+    .rc-2 {
+      background: #8a3a18;
+    }
+
+    .rc-3 {
+      background: #4a6820;
+    }
+
+    .rc-4 {
+      background: #3a5818;
+    }
+
+    .rc-5 {
+      background: #a05020;
+    }
+
+    @media (max-width:900px) {
+      .login-left {
+        display: none !important;
+      }
+    }
+
+    @media (max-width:700px) {
+      .home-hero {
+        flex-direction: column !important;
+      }
+
+      .hero-right {
+        flex: none !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback, createContext, useContext } = React;
+
+    const AppContext = createContext(null);
+    const useApp = () => useContext(AppContext);
+
+    const MOCK_RECIPES = [
+      {
+        id: "1", name: "Creamy Mushroom Pasta", cuisine: "Italian", time: "25 min", difficulty: "Easy", emoji: "🍝", color: "rc-0",
+        ingredients: ["400g pasta", "300g mushrooms", "200ml cream", "4 cloves garlic", "Parmesan", "Olive oil", "Salt", "Black pepper"],
+        steps: ["Boil pasta in well-salted water until al dente. Reserve 1 cup pasta water before draining.",
+          "Slice mushrooms and sauté in olive oil over high heat for 5 minutes until golden. Season with salt and pepper.",
+          "Add minced garlic to the mushrooms and cook for 1 minute until fragrant.",
+          "Pour in the cream and bring to a gentle simmer. Let it thicken for 3 minutes.",
+          "Add drained pasta to the sauce and toss well, using pasta water to loosen if needed.",
+          "Serve immediately with freshly grated Parmesan and cracked black pepper."]
+      },
+      {
+        id: "2", name: "Tandoori Roti", cuisine: "Indian", time: "15 min", difficulty: "Easy", emoji: "🍪", color: "rc-1",
+        ingredients: ["2 cups whole wheat flour", "1 tsp salt", "Water as needed", "1 tsp oil", "Butter for serving"],
+        steps: ["Mix flour and salt in a bowl. Gradually add water and knead into a soft, smooth dough. Rest 15 minutes.",
+          "Divide dough into equal-sized balls. Roll each into a thin round on a floured surface.",
+          "Heat a tawa or cast iron pan until very hot.",
+          "Place roti on the hot tawa. Cook until bubbles form, about 1 minute.",
+          "Flip and cook the other side until light brown spots appear.",
+          "Apply butter on top and serve hot with your favourite curry or dal."]
+      },
+      {
+        id: "3", name: "Margherita Pizza", cuisine: "Italian", time: "35 min", difficulty: "Medium", emoji: "🍕", color: "rc-2",
+        ingredients: ["Pizza dough", "200ml tomato sauce", "250g fresh mozzarella", "Fresh basil", "Olive oil", "Salt"],
+        steps: ["Preheat oven to 250°C (or as high as it goes) for at least 30 minutes with a baking stone or tray inside.",
+          "Stretch dough into a thin round on a well-floured surface.",
+          "Spread tomato sauce thinly, leaving a 2cm border for the crust.",
+          "Tear mozzarella and distribute evenly over the sauce.",
+          "Drizzle with olive oil and season lightly with salt.",
+          "Bake 10-12 minutes until crust is golden and cheese is bubbling. Top with fresh basil and serve."]
+      },
+      {
+        id: "4", name: "Avocado Toast", cuisine: "Modern", time: "10 min", difficulty: "Easy", emoji: "🥑", color: "rc-3",
+        ingredients: ["2 slices sourdough", "2 ripe avocados", "2 eggs", "Red pepper flakes", "Lemon juice", "Sea salt"],
+        steps: ["Toast sourdough slices until golden and crisp.",
+          "Halve the avocados, remove the pits, and scoop flesh into a bowl.",
+          "Mash avocado with lemon juice, sea salt, and red pepper flakes to taste.",
+          "Poach eggs in gently simmering water with a splash of vinegar for 3 minutes.",
+          "Spread the mashed avocado generously over each toast slice.",
+          "Top with a poached egg, extra chilli flakes, and a drizzle of olive oil. Serve immediately."]
+      },
+      {
+        id: "5", name: "Butter Chicken", cuisine: "Indian", time: "45 min", difficulty: "Medium", emoji: "🍛", color: "rc-4",
+        ingredients: ["500g chicken breast", "1 cup yogurt", "2 tbsp butter", "1 can tomatoes", "1 cup cream", "Garam masala", "Cumin", "Turmeric"],
+        steps: ["Marinate chicken in yogurt, garam masala, cumin, and turmeric for at least 30 minutes.",
+          "Grill or pan-fry the chicken until fully cooked. Set aside and cut into chunks.",
+          "Melt butter in a deep pan. Add diced onion, garlic, and ginger. Cook until softened.",
+          "Add tomato paste, canned tomatoes, and remaining spices. Simmer for 10 minutes.",
+          "Blend the sauce until completely smooth, return to pan. Stir in cream.",
+          "Add chicken chunks and simmer 10 more minutes. Serve with basmati rice or warm naan."]
+      },
+      {
+        id: "6", name: "Chocolate Lava Cake", cuisine: "French", time: "20 min", difficulty: "Hard", emoji: "🍫", color: "rc-5",
+        ingredients: ["200g dark chocolate", "100g butter", "4 eggs", "100g sugar", "50g flour", "Cocoa powder for dusting"],
+        steps: ["Preheat oven to 220°C. Generously butter four ramekins and dust with cocoa powder.",
+          "Melt dark chocolate and butter together in a double boiler, stirring until smooth. Cool slightly.",
+          "Whisk eggs and sugar together until the mixture is pale and has tripled in volume.",
+          "Gently fold the chocolate mixture into the eggs, then sift in the flour and fold carefully.",
+          "Divide batter evenly among prepared ramekins. Bake for exactly 12 minutes.",
+          "Rest for 1 minute, then carefully invert onto serving plates. Serve immediately with vanilla ice cream."]
+      },
+    ];
+
+    function AppProvider({ children }) {
+      const [user, setUser] = useState(() => { try { return JSON.parse(localStorage.getItem("vc_user")); } catch { return null; } });
+      const [bookmarks, setBookmarks] = useState(() => { try { return JSON.parse(localStorage.getItem("vc_bookmarks")) || []; } catch { return []; } });
+      const [customRecipes, setCustomRecipes] = useState(() => { try { return JSON.parse(localStorage.getItem("vc_custom")) || []; } catch { return []; } });
+
+      // Persist every change to localStorage immediately
+      useEffect(() => { try { localStorage.setItem("vc_custom", JSON.stringify(customRecipes)); } catch (e) { } }, [customRecipes]);
+      useEffect(() => { try { localStorage.setItem("vc_bookmarks", JSON.stringify(bookmarks)); } catch (e) { } }, [bookmarks]);
+      useEffect(() => { if (user) { try { localStorage.setItem("vc_user", JSON.stringify(user)); } catch (e) { } } }, [user]);
+
+      const login = (email, name = "Chef") => { const u = { email, name, avatar: name[0].toUpperCase() }; setUser(u); localStorage.setItem("vc_user", JSON.stringify(u)); };
+      const logout = () => { setUser(null); localStorage.removeItem("vc_user"); };
+      const toggleBookmark = (id) => {
+        setBookmarks(prev => { const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]; localStorage.setItem("vc_bookmarks", JSON.stringify(next)); return next; });
+      };
+      const addRecipe = (recipe) => {
+        const cols = ["rc-0", "rc-1", "rc-2", "rc-3", "rc-4", "rc-5"];
+        const r = { ...recipe, id: "c_" + Date.now(), emoji: recipe.emoji || "🍴", color: cols[Math.floor(Math.random() * cols.length)] };
+        setCustomRecipes(prev => { const next = [r, ...prev]; localStorage.setItem("vc_custom", JSON.stringify(next)); return next; });
+        return r;
+      };
+      const deleteRecipe = (id) => {
+        setCustomRecipes(prev => { const next = prev.filter(r => r.id !== id); localStorage.setItem("vc_custom", JSON.stringify(next)); return next; });
+        setBookmarks(prev => { const next = prev.filter(b => b !== id); localStorage.setItem("vc_bookmarks", JSON.stringify(next)); return next; });
+      };
+      const allRecipes = [...MOCK_RECIPES, ...customRecipes];
+      return <AppContext.Provider value={{ user, login, logout, bookmarks, toggleBookmark, customRecipes, addRecipe, deleteRecipe, allRecipes }}>{children}</AppContext.Provider>;
+    }
+
+    const RouterContext = createContext(null);
+    const useRouter = () => useContext(RouterContext);
+    function Router({ children }) {
+      const [path, setPath] = useState("/");
+      const [params, setParams] = useState({});
+      const navigate = useCallback((to, p = {}) => {
+        const m = to.match(/^\/recipe\/(.+)$/);
+        if (m) { setPath("/recipe/:id"); setParams({ id: m[1] }); }
+        else { setPath(to); setParams(p); }
+        window.scrollTo(0, 0);
+      }, []);
+      const goBack = useCallback(() => navigate("/"), [navigate]);
+      return <RouterContext.Provider value={{ path, params, navigate, goBack }}>{children}</RouterContext.Provider>;
+    }
+
+
+    function Navbar() {
+      const { user } = useApp();
+      const { navigate, path } = useRouter();
+      return (
+        <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(245,239,230,0.96)", backdropFilter: "blur(14px)", borderBottom: "1px solid var(--border)", padding: "0 36px" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 62 }}>
+            <button onClick={() => navigate("/")} style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 9 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(245,239,230,0.96)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40 }}>🎙</div>
+              <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 19, fontWeight: 700, color: "var(--text)" }}>VoiceChef</span>
+            </button>
+            <div style={{ display: "flex", gap: 0 }}>
+              {[["Home", "/"], ["Recipes", "/recipes"], ["Add Recipes", "/add-recipe"]].map(([label, route]) => (
+                <button key={route} onClick={() => navigate(route)} style={{
+                  background: "none", border: "none", cursor: "pointer", padding: "8px 20px",
+                  fontFamily: "'DM Sans',sans-serif", fontSize: 14, fontWeight: path === route ? 600 : 400,
+                  color: path === route ? "var(--accent)" : "var(--text2)",
+                  borderBottom: path === route ? "2.5px solid var(--accent)" : "2.5px solid transparent",
+                  transition: "all 0.15s"
+                }}>{label}</button>
+              ))}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              {user ? (
+                <button onClick={() => navigate("/profile")} style={{ width: 36, height: 36, borderRadius: "50%", background: "var(--accent)", color: "white", border: "none", cursor: "pointer", fontSize: 14, fontWeight: 700, fontFamily: "'DM Sans',sans-serif" }}>{user.avatar}</button>
+              ) : (
+                <button className="btn btn-primary" onClick={() => navigate("/login")} style={{ padding: "8px 22px", fontSize: 13 }}>Login</button>
+              )}
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    function BackButton() {
+      const { goBack } = useRouter();
+      return <button className="btn btn-ghost" onClick={goBack} style={{ marginBottom: 24, fontSize: 13 }}>← Go Back</button>;
+    }
+
+    function RecipeCard({ recipe, index = 0 }) {
+      const { bookmarks, toggleBookmark } = useApp();
+      const { navigate } = useRouter();
+      const isBookmarked = bookmarks.includes(recipe.id);
+      const colorClass = recipe.color || ["rc-0", "rc-1", "rc-2", "rc-3", "rc-4", "rc-5"][index % 6];
+      const speak = (e) => {
+        e.stopPropagation();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(`${recipe.name}. A ${recipe.cuisine} dish. Takes ${recipe.time}.`);
+          u.rate = 0.95; window.speechSynthesis.speak(u);
+        }
+      };
+      return (
+        <div onClick={() => navigate("/recipe/" + recipe.id)}
+          style={{ background: "var(--card)", borderRadius: 18, boxShadow: "var(--shadow)", border: "1px solid var(--border)", overflow: "hidden", cursor: "pointer", transition: "transform 0.2s, box-shadow 0.2s" }}
+          onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.boxShadow = "var(--shadow-lg)"; }}
+          onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "var(--shadow)"; }}>
+          <div className={colorClass} style={{ height: 165, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64 }}>{recipe.emoji}</div>
+          <div style={{ padding: "15px 17px 17px" }}>
+            <h3 style={{ fontSize: 16, marginBottom: 4, lineHeight: 1.3, fontFamily: "'Playfair Display',serif" }}>{recipe.name}</h3>
+            <p style={{ fontSize: 12, color: "var(--text3)", marginBottom: 13 }}>{recipe.cuisine} · {recipe.time} · {recipe.difficulty}</p>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <button onClick={e => { e.stopPropagation(); toggleBookmark(recipe.id); }}
+                style={{ background: "none", border: "1.5px solid var(--border)", borderRadius: "50%", width: 34, height: 34, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {isBookmarked ? "❤️" : "🤍"}
+              </button>
+              <button onClick={speak}
+                style={{ background: "none", border: "1.5px solid var(--border)", borderRadius: "50%", width: 34, height: 34, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                🔊
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function HomePage() {
+      const { navigate } = useRouter();
+      const { addRecipe } = useApp();
+      const [url, setUrl] = useState("");
+      const [loading, setLoading] = useState(false);
+      const [loadingMsg, setLoadingMsg] = useState("");
+      const [listening, setListening] = useState(false);
+      const [error, setError] = useState("");
+
+      const handleGenerate = async () => {
+        if (!url.trim()) return;
+        setError("");
+        setLoading(true);
+        setLoadingMsg("Fetching recipe from URL...");
+
+        try {
+
+          let pageText = "";
+          try {
+            setLoadingMsg("Reading recipe page...");
+            const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+            const res = await fetch(proxyUrl);
+            const data = await res.json();
+
+            pageText = data.contents
+              .replace(/<script[\s\S]*?<\/script>/gi, "")
+              .replace(/<style[\s\S]*?<\/style>/gi, "")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim()
+              .slice(0, 6000);
+          } catch (e) {
+
+            pageText = `URL: ${url}`;
+          }
+
+          setLoadingMsg("Extracting recipe with AI...");
+
+
+          const GROQ_API_KEY = "gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; 
+          const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+          const prompt = `You are a recipe extractor. Extract recipe info from the provided page text and return ONLY valid JSON, no markdown, no explanation, no extra text. Use this exact structure:
+{"name":"...","cuisine":"Italian","time":"30 min","difficulty":"Easy","emoji":"🍝","ingredients":["..."],"steps":["..."]}
+Rules:
+- cuisine must be one of: Italian, Indian, Thai, French, Greek, Mexican, Japanese, Chinese, American, Modern
+- difficulty must be: Easy, Medium, or Hard
+- emoji should be a single relevant food emoji
+- steps should be 6-8 clear cooking instructions
+- ingredients should include specific quantities
+
+Page content to extract from:
+${pageText}`;
+
+          const response = await fetch(GROQ_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${GROQ_API_KEY}`
+            },
+            body: JSON.stringify({
+              model: "llama-3.1-8b-instant",
+              messages: [{ role: "user", content: prompt }],
+              temperature: 0.2,
+              max_tokens: 1000
+            })
+          });
+
+          const data = await response.json();
+          if (data.error) throw new Error("Groq API error: " + data.error.message);
+          const raw = data.choices?.[0]?.message?.content || "";
+
+
+          let recipe;
+          try {
+            const cleaned = raw.replace(/```json|```/g, "").trim();
+            recipe = JSON.parse(cleaned);
+          } catch (e) {
+            throw new Error("Could not parse recipe. The URL may not contain a valid recipe.");
+          }
+
+
+          if (!recipe.name || !recipe.steps || !recipe.ingredients) {
+            throw new Error("Recipe missing required fields. Try a different recipe URL.");
+          }
+
+          setLoadingMsg("Saving recipe...");
+          const colors = ["rc-0", "rc-1", "rc-2", "rc-3", "rc-4", "rc-5"];
+          recipe.color = colors[Math.floor(Math.random() * colors.length)];
+          const saved = addRecipe(recipe);
+          setLoading(false);
+          navigate("/recipe/" + saved.id);
+
+        } catch (err) {
+          setLoading(false);
+          setError(err.message || "Failed to fetch recipe. Please check the URL and try again.");
+        }
+      };
+
+      const handleVoice = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { alert("Voice recognition requires Google Chrome."); return; }
+        if (window.location.protocol === "file:") {
+          const go = window.confirm("⚠️ Microphone blocked for local files.\n\nRun: npx serve .\nThen open the shown URL.\n\nClick OK to browse recipes instead.");
+          if (go) navigate("/recipes"); return;
+        }
+        setListening(true);
+        try {
+          const rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
+          rec.onresult = (e) => {
+            const t = e.results[0][0].transcript.toLowerCase(); setListening(false);
+            if (t.includes("pasta") || t.includes("mushroom")) navigate("/recipe/1");
+            else if (t.includes("roti") || t.includes("tandoori")) navigate("/recipe/2");
+            else if (t.includes("pizza") || t.includes("margherita")) navigate("/recipe/3");
+            else if (t.includes("avocado") || t.includes("toast")) navigate("/recipe/4");
+            else if (t.includes("chicken") || t.includes("butter")) navigate("/recipe/5");
+            else if (t.includes("chocolate") || t.includes("lava")) navigate("/recipe/6");
+            else navigate("/recipes");
+          };
+          rec.onerror = () => setListening(false); rec.onend = () => setListening(false); rec.start();
+        } catch (e) { setListening(false); }
+      };
+
+      return (
+        <div>
+
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 40px 48px", display: "flex", alignItems: "center", gap: 64 }} className="home-hero">
+            {/* Left text */}
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <div className="fade-up-1" style={{ display: "inline-block", background: "var(--olive)", color: "white", borderRadius: 50, padding: "5px 16px", fontSize: 11, fontWeight: 600, letterSpacing: "1.2px", textTransform: "uppercase", marginBottom: 22 }}>
+                Hands-Free Cooking
+              </div>
+              <h1 className="fade-up-2" style={{ fontSize: "clamp(38px,5vw,64px)", lineHeight: 1.08, marginBottom: 18, color: "var(--text)" }}>
+                Cook with<br />
+                <em style={{ color: "var(--accent)", fontStyle: "italic" }}>your voice...</em>
+              </h1>
+              <p className="fade-up-3" style={{ fontSize: 16, color: "var(--text3)", lineHeight: 1.7, maxWidth: 360 }}>
+                Paste any recipe URL and let AI guide you step-by-step
+              </p>
+            </div>
+
+            <div className="fade-up-4 hero-right" style={{ flex: "0 0 400px", background: "#ece5d8", borderRadius: 24, padding: "30px 26px" }}>
+              <div style={{ display: "flex", gap: 10, marginBottom: 10 }}>
+                <input value={url} onChange={e => { setUrl(e.target.value); setError(""); }} placeholder="Paste Recipe URL here..."
+                  onKeyDown={e => e.key === "Enter" && handleGenerate()}
+                  style={{ flex: 1, background: "white", border: "none", borderRadius: 12, padding: "13px 16px", fontSize: 14, outline: "none" }} />
+                <button className="btn btn-primary" onClick={handleGenerate} disabled={loading}
+                  style={{ borderRadius: 12, padding: "0 20px", whiteSpace: "nowrap", fontSize: 14, fontWeight: 600 }}>
+                  {loading ? <span style={{ animation: "spin 0.8s linear infinite", display: "inline-block" }}>⟳</span> : "Generate"}
+                </button>
+              </div>
+              {loading && <p style={{ fontSize: 12, color: "#8a6a50", marginBottom: 10, paddingLeft: 4 }}>⏳ {loadingMsg}</p>}
+              {error && <p style={{ fontSize: 12, color: "#c03030", marginBottom: 10, paddingLeft: 4, lineHeight: 1.5 }}>⚠️ {error}</p>}
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22, marginTop: 10 }}>
+                <div style={{ flex: 1, height: 1, background: "#cec4b4" }} />
+                <span style={{ fontSize: 13, color: "#8a7a60", fontWeight: 500 }}>or</span>
+                <div style={{ flex: 1, height: 1, background: "#cec4b4" }} />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+                <button onClick={handleVoice} style={{
+                  width: 80, height: 80, borderRadius: "50%", border: "none", cursor: "pointer",
+                  background: listening ? "#a8431f" : "var(--accent)",
+                  boxShadow: listening ? "0 0 0 14px rgba(200,85,42,0.18)" : "0 6px 24px rgba(200,85,42,0.35)",
+                  fontSize: 30, color: "white", transition: "all 0.25s", position: "relative",
+                  display: "flex", alignItems: "center", justifyContent: "center"
+                }}>
+                  {listening && <span style={{ position: "absolute", inset: -10, borderRadius: "50%", border: "2.5px solid rgba(200,85,42,0.35)", animation: "ripple 1.3s ease-out infinite" }} />}
+                  🎙️
+                </button>
+                <p style={{ fontSize: 13, color: "#7a6a50", margin: 0, textAlign: "center" }}>
+                  {listening ? "Listening... say a dish name" : "Click the mic to start voice guidance"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Orange feature strip matching screenshot ── */}
+          <div style={{ background: "var(--accent)", padding: "18px 40px", marginTop: 40 }}>
+            <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-around", flexWrap: "wrap", gap: 12 }}>
+              {[["🤲", "Hands-free steps"], ["⏱️", "Built-in timers"], ["🔖", "Save recipes"], ["🌐", "Any URL works"]].map(([icon, label]) => (
+                <div key={label} style={{ display: "flex", alignItems: "center", gap: 10, color: "white" }}>
+                  <span style={{ fontSize: 20 }}>{icon}</span>
+                  <span style={{ fontSize: 14, fontWeight: 500 }}>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function LoginPage() {
+      const { login } = useApp();
+      const { navigate } = useRouter();
+      const [email, setEmail] = useState(""); const [pass, setPass] = useState(""); const [name, setName] = useState("");
+      const [showPass, setShowPass] = useState(false); const [remember, setRemember] = useState(false);
+      const [error, setError] = useState(""); const [mode, setMode] = useState("login");
+      const handle = () => {
+        if (!email || !pass) { setError("Please fill all fields"); return; }
+        if (mode === "signup" && !name) { setError("Please enter your name"); return; }
+        login(email, name || email.split("@")[0]); navigate("/");
+      };
+      return (
+        <div style={{ minHeight: "calc(100vh - 62px)", display: "flex" }}>
+          {/* Left orange panel */}
+          <div className="login-left" style={{ flex: "0 0 46%", background: "var(--accent)", padding: "60px 56px", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", top: -80, right: -80, width: 260, height: 260, borderRadius: "50%", background: "rgba(255,255,255,0.08)" }} />
+            <div style={{ position: "absolute", bottom: -60, left: -40, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
+            <div style={{ position: "relative", zIndex: 1 }}>
+              <h2 style={{ fontSize: "clamp(30px,3.5vw,50px)", color: "white", lineHeight: 1.15, marginBottom: 18 }}>
+                Every great meal<br /><em style={{ fontStyle: "italic" }}>starts here.</em>
+              </h2>
+              <p style={{ color: "rgba(255,255,255,0.82)", fontSize: 15, lineHeight: 1.7, maxWidth: 340, marginBottom: 40 }}>
+                Save your favourite recipes, get step-by-step voice guidance, and cook hands-free.
+              </p>
+              <div style={{ display: "flex", gap: 14 }}>
+                {["🍜", "🍕", "🥑"].map(e => (
+                  <div key={e} style={{ width: 54, height: 54, borderRadius: "50%", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>{e}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right form */}
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 32px", overflowY: "auto" }}>
+            <div style={{ width: "100%", maxWidth: 420 }}>
+              <BackButton />
+              <div style={{ marginBottom: 30 }}>
+                <p style={{ fontSize: 11, color: "var(--accent)", fontWeight: 700, letterSpacing: "1.1px", textTransform: "uppercase", marginBottom: 8 }}>
+                  {mode === "login" ? "WELCOME BACK 👋" : "JOIN US ✨"}
+                </p>
+                <h2 style={{ fontSize: 38, color: "var(--text)", lineHeight: 1.05 }}>{mode === "login" ? "Sign In" : "Create Account"}</h2>
+              </div>
+              {mode === "signup" && <div style={{ marginBottom: 16 }}><label>Your Name</label><input value={name} onChange={e => setName(e.target.value)} placeholder="Chef Name" /></div>}
+              <div style={{ marginBottom: 16 }}><label>Email</label><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="your@email.com" /></div>
+              <div style={{ marginBottom: 10, position: "relative" }}>
+                <label>Password</label>
+                <input type={showPass ? "text" : "password"} value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" onKeyDown={e => e.key === "Enter" && handle()} style={{ paddingRight: 44 }} />
+                <button onClick={() => setShowPass(s => !s)} style={{ position: "absolute", right: 14, top: 34, background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "var(--text3)" }}>{showPass ? "🙈" : "👁️"}</button>
+              </div>
+              {mode === "login" && (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 22 }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, cursor: "pointer", marginBottom: 0 }}>
+                    <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ width: "auto" }} />
+                    Remember me
+                  </label>
+                  <button style={{ background: "none", border: "none", cursor: "pointer", color: "var(--accent)", fontSize: 13, fontWeight: 500, fontFamily: "'DM Sans',sans-serif" }}>Forgot Password?</button>
+                </div>
+              )}
+              {error && <p style={{ color: "#d04040", fontSize: 13, marginBottom: 12 }}>{error}</p>}
+              <button className="btn btn-primary" onClick={handle} style={{ width: "100%", justifyContent: "center", padding: "14px", fontSize: 15, fontWeight: 600, borderRadius: 12, marginBottom: 16 }}>
+                {mode === "login" ? "Sign In" : "Create Account"}
+              </button>
+              <p style={{ textAlign: "center", fontSize: 14, color: "var(--text3)", marginBottom: 16 }}>
+                {mode === "login" ? "Don't have an account? " : "Already have an account? "}
+                <button onClick={() => { setMode(m => m === "login" ? "signup" : "login"); setError(""); }} style={{ background: "none", border: "none", color: "var(--accent)", cursor: "pointer", fontWeight: 600, fontFamily: "'DM Sans',sans-serif", fontSize: 14 }}>
+                  {mode === "login" ? "Create one" : "Login"}
+                </button>
+              </p>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+                <div style={{ flex: 1, height: 1, background: "var(--border)" }} /><span style={{ fontSize: 12, color: "var(--text3)", whiteSpace: "nowrap" }}>or continue with</span><div style={{ flex: 1, height: 1, background: "var(--border)" }} />
+              </div>
+              <div style={{ display: "flex", gap: 12 }}>
+                <button onClick={() => { login("demo@google.com", "Demo Chef"); navigate("/"); }} style={{ flex: 1, padding: "12px", border: "1.5px solid var(--border)", borderRadius: 12, background: "white", cursor: "pointer", fontSize: 13, fontFamily: "'DM Sans',sans-serif", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                  🔵 Google
+                </button>
+                <button style={{ flex: 1, padding: "12px", border: "1.5px solid var(--border)", borderRadius: 12, background: "white", cursor: "pointer", fontSize: 13, fontFamily: "'DM Sans',sans-serif", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                  ⚫ Apple
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function RecipesPage() {
+      const { allRecipes, bookmarks } = useApp();
+      const { navigate } = useRouter();
+      const [search, setSearch] = useState("");
+      const filtered = allRecipes.filter(r => r.name.toLowerCase().includes(search.toLowerCase()) || r.cuisine.toLowerCase().includes(search.toLowerCase()));
+      return (
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 40px 80px", position: "relative" }}>
+
+          <div style={{ marginBottom: 32 }}>
+            <p style={{ fontSize: 11, color: "var(--text3)", fontWeight: 600, letterSpacing: "1.2px", textTransform: "uppercase", marginBottom: 6 }}>WHAT'S COOKING?</p>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+              <h1 style={{ fontSize: "clamp(26px,4vw,44px)", lineHeight: 1.1 }}>
+                Top Picks <em style={{ color: "var(--accent)", fontStyle: "italic" }}>for You</em>
+              </h1>
+              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Paste Recipe URL or search..."
+                  style={{ width: 280, background: "white", borderRadius: 50, padding: "11px 20px", fontSize: 13, border: "1.5px solid var(--border)" }} />
+                <button className="btn btn-primary" style={{ borderRadius: 50, padding: "11px 22px", fontSize: 13, gap: 6 }}>🔍 Search</button>
+              </div>
+            </div>
+          </div>
+
+
+          {bookmarks.length > 0 && (
+            <div style={{ marginBottom: 36 }}>
+              <h2 style={{ fontSize: 18, marginBottom: 16 }}>❤️ Saved Recipes</h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 18 }}>
+                {allRecipes.filter(r => bookmarks.includes(r.id)).map((r, i) => <RecipeCard key={r.id} recipe={r} index={i} />)}
+              </div>
+            </div>
+          )}
+
+
+          {filtered.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "80px 0", color: "var(--text3)" }}>
+              <div style={{ fontSize: 52, marginBottom: 16 }}>🍽️</div>
+              <p style={{ fontSize: 16 }}>No recipes found for "{search}"</p>
+            </div>
+          ) : (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 20 }}>
+              {filtered.map((r, i) => <RecipeCard key={r.id} recipe={r} index={i} />)}
+            </div>
+          )}
+
+
+          <button className="btn btn-primary" onClick={() => navigate("/add-recipe")} style={{
+            position: "fixed", bottom: 36, right: 36, width: 56, height: 56, borderRadius: "50%",
+            fontSize: 26, padding: 0, justifyContent: "center", alignItems: "center",
+            boxShadow: "0 6px 24px rgba(200,85,42,0.4)"
+          }}>+</button>
+        </div>
+      );
+    }
+
+
+    function AddRecipePage() {
+      const { addRecipe } = useApp();
+      const { navigate } = useRouter();
+      const [form, setForm] = useState({ name: "", cuisine: "Italian", time: "30 min", difficulty: "Easy", emoji: "🍴", ingredients: [""], steps: [""] });
+      const [saved, setSaved] = useState(false);
+      const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+      const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+      const updateArr = (k, i, v) => setForm(f => { const a = [...f[k]]; a[i] = v; return { ...f, [k]: a }; });
+      const addArr = (k) => setForm(f => ({ ...f, [k]: [...f[k], ""] }));
+      const removeArr = (k, i) => setForm(f => ({ ...f, [k]: f[k].filter((_, j) => j !== i) }));
+      const handleSubmit = () => {
+        if (!form.name.trim()) return;
+        const r = addRecipe({ ...form, ingredients: form.ingredients.filter(Boolean), steps: form.steps.filter(Boolean) });
+        setSaved(true); setTimeout(() => navigate("/recipe/" + r.id), 1500);
+      };
+
+      const FOOD_EMOJIS = [
+        "🍕", "🍝", "🍛", "🍜", "🍣", "🍱", "🍲", "🥘", "🫕", "🥗",
+        "🍔", "🌮", "🌯", "🫔", "🥙", "🧆", "🥚", "🍳", "🥞", "🧇",
+        "🍗", "🍖", "🥩", "🥓", "🍟", "🌭", "🥪", "🫙", "🍱", "🥫",
+        "🍰", "🎂", "🧁", "🍩", "🍪", "🍫", "🍮", "🍭", "🍬", "🧃",
+        "🥐", "🍞", "🥖", "🥨", "🥯", "🧀", "🥦", "🥕", "🍅", "🧅",
+        "🍜", "🍲", "🫔", "🧆", "🥙", "🍙", "🍘", "🍥", "🥮", "🍡",
+        "🫖", "☕", "🍵", "🧋", "🥤", "🍹", "🍸", "🍺", "🥂", "🍾",
+        "🫙", "🥣", "🥗", "🥧", "🧇", "🥞", "🧈", "🍯", "🫒", "🧄"
+      ];
+
+      return (
+        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "40px 32px" }}>
+          <BackButton />
+          <h1 style={{ fontSize: 32, marginBottom: 6 }}>Add New Recipe</h1>
+          <p style={{ color: "var(--text3)", marginBottom: 36, fontSize: 15 }}>Create your own voice-ready recipe</p>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr min(340px,40%)", gap: 32, alignItems: "start" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+              <div className="card" style={{ padding: 28 }}>
+                <h3 style={{ fontSize: 18, marginBottom: 20 }}>Basic Info</h3>
+                <div style={{ display: "grid", gap: 16 }}>
+
+
+                  <div>
+                    <label>Recipe Name *</label>
+                    <div style={{ display: "flex", gap: 10, alignItems: "stretch" }}>
+
+                      <div style={{ position: "relative" }}>
+                        <button onClick={() => setShowEmojiPicker(s => !s)} style={{
+                          width: 50, height: 50, borderRadius: 10, border: "1.5px solid #e0d0c0",
+                          background: "white", cursor: "pointer", fontSize: 24,
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          flexShrink: 0, transition: "border-color 0.2s"
+                        }}>{form.emoji}</button>
+                        {showEmojiPicker && (
+                          <div style={{
+                            position: "absolute", top: "calc(100% + 8px)", left: 0, zIndex: 200,
+                            background: "white", border: "1.5px solid var(--border)", borderRadius: 16,
+                            padding: 14, boxShadow: "var(--shadow-lg)", width: 300
+                          }}>
+                            <p style={{ fontSize: 11, fontWeight: 600, color: "var(--text3)", marginBottom: 10, letterSpacing: "0.5px", textTransform: "uppercase" }}>Choose Food Icon</p>
+                            <div style={{ display: "grid", gridTemplateColumns: "repeat(8,1fr)", gap: 4, maxHeight: 200, overflowY: "auto" }}>
+                              {FOOD_EMOJIS.map(e => (
+                                <button key={e} onClick={() => { set("emoji", e); setShowEmojiPicker(false); }} style={{
+                                  background: "none", border: "none", cursor: "pointer", fontSize: 22,
+                                  padding: "5px", borderRadius: 8, transition: "background 0.15s", lineHeight: 1
+                                }}
+                                  onMouseEnter={ev => ev.target.style.background = "var(--bg2)"}
+                                  onMouseLeave={ev => ev.target.style.background = "none"}
+                                >{e}</button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      <input value={form.name} onChange={e => set("name", e.target.value)} placeholder="e.g., Grandma's Pasta" style={{ flex: 1 }} />
+                    </div>
+                    <p style={{ fontSize: 11, color: "var(--text3)", marginTop: 6 }}>Click the icon to choose a food emoji</p>
+                  </div>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <div><label>Cuisine</label>
+                      <select value={form.cuisine} onChange={e => set("cuisine", e.target.value)}>
+                        {["Italian", "Indian", "Thai", "French", "Greek", "Mexican", "Japanese", "Chinese", "American", "Modern"].map(c => <option key={c}>{c}</option>)}
+                      </select></div>
+                    <div><label>Prep Time</label><input value={form.time} onChange={e => set("time", e.target.value)} placeholder="30 min" /></div>
+                  </div>
+                  <div><label>Difficulty</label>
+                    <select value={form.difficulty} onChange={e => set("difficulty", e.target.value)}>
+                      {["Easy", "Medium", "Hard"].map(d => <option key={d}>{d}</option>)}
+                    </select></div>
+                </div>
+              </div>
+              <div className="card" style={{ padding: 28 }}>
+                <h3 style={{ fontSize: 18, marginBottom: 20 }}>Ingredients</h3>
+                {form.ingredients.map((ing, i) => (
+                  <div key={i} style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                    <input value={ing} onChange={e => updateArr("ingredients", i, e.target.value)} placeholder={`Ingredient ${i + 1}`} />
+                    {form.ingredients.length > 1 && <button onClick={() => removeArr("ingredients", i)} style={{ background: "none", border: "1.5px solid var(--border)", borderRadius: 8, padding: "0 12px", cursor: "pointer", color: "var(--text3)" }}>✕</button>}
+                  </div>
+                ))}
+                <button className="btn btn-ghost" onClick={() => addArr("ingredients")} style={{ marginTop: 4, fontSize: 13 }}>+ Add Ingredient</button>
+              </div>
+              <div className="card" style={{ padding: 28 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+                  <h3 style={{ fontSize: 18 }}>Instructions</h3>
+                  <span style={{ fontSize: 11, color: "var(--text3)" }}>↑↓ to reorder</span>
+                </div>
+                {form.steps.map((step, i) => (
+                  <div key={i} style={{ display: "flex", gap: 8, marginBottom: 12, alignItems: "flex-start" }}>
+
+                    <span style={{ minWidth: 28, height: 28, borderRadius: "50%", background: "var(--accent)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, marginTop: 10, flexShrink: 0 }}>{i + 1}</span>
+
+                    <textarea value={step} onChange={e => updateArr("steps", i, e.target.value)} placeholder={`Step ${i + 1}...`} style={{ flex: 1, minHeight: 70, resize: "vertical" }} />
+
+                    <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 8, flexShrink: 0 }}>
+                      <button
+                        onClick={() => setForm(f => { const a = [...f.steps]; if (i > 0) { [a[i - 1], a[i]] = [a[i], a[i - 1]]; } return { ...f, steps: a }; })}
+                        disabled={i === 0}
+                        title="Move up"
+                        style={{ width: 28, height: 28, borderRadius: 6, border: "1.5px solid var(--border)", background: "white", cursor: i === 0 ? "not-allowed" : "pointer", fontSize: 13, opacity: i === 0 ? 0.3 : 1, display: "flex", alignItems: "center", justifyContent: "center" }}>↑</button>
+                      <button
+                        onClick={() => setForm(f => { const a = [...f.steps]; if (i < a.length - 1) { [a[i], a[i + 1]] = [a[i + 1], a[i]]; } return { ...f, steps: a }; })}
+                        disabled={i === form.steps.length - 1}
+                        title="Move down"
+                        style={{ width: 28, height: 28, borderRadius: 6, border: "1.5px solid var(--border)", background: "white", cursor: i === form.steps.length - 1 ? "not-allowed" : "pointer", fontSize: 13, opacity: i === form.steps.length - 1 ? 0.3 : 1, display: "flex", alignItems: "center", justifyContent: "center" }}>↓</button>
+                      {form.steps.length > 1 && <button
+                        onClick={() => removeArr("steps", i)}
+                        title="Remove step"
+                        style={{ width: 28, height: 28, borderRadius: 6, border: "1.5px solid #f0c0c0", background: "#fff5f5", cursor: "pointer", fontSize: 12, color: "#d04040", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>}
+                    </div>
+                  </div>
+                ))}
+                <button className="btn btn-ghost" onClick={() => addArr("steps")} style={{ marginTop: 4, fontSize: 13 }}>+ Add Step</button>
+              </div>
+              <button className="btn btn-primary" onClick={handleSubmit} style={{ padding: "14px", justifyContent: "center", fontSize: 16, borderRadius: 14 }}>
+                {saved ? "✅ Saved! Redirecting..." : "💾 Save Recipe"}
+              </button>
+            </div>
+            <div style={{ position: "sticky", top: 80 }}>
+              <div className="card" style={{ overflow: "hidden" }}>
+                <div className="rc-0" style={{ height: 140, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 60 }}>{form.emoji || "🍴"}</div>
+                <div style={{ padding: "20px 22px" }}>
+                  <div style={{ fontSize: 11, color: "var(--accent)", fontWeight: 600, marginBottom: 6, letterSpacing: "0.5px", textTransform: "uppercase" }}>Live Preview</div>
+                  <h3 style={{ fontSize: 19, marginBottom: 10, lineHeight: 1.3 }}>{form.name || "Recipe Name"}</h3>
+                  <p style={{ fontSize: 12, color: "var(--text3)", marginBottom: 12 }}>{form.cuisine} · {form.time} · {form.difficulty}</p>
+                  <div style={{ fontSize: 13, color: "var(--text3)" }}>{form.ingredients.filter(Boolean).length} ingredients · {form.steps.filter(Boolean).length} steps</div>
+                  <div style={{ marginTop: 14, padding: "8px 12px", background: "rgba(200,85,42,0.08)", borderRadius: 8, fontSize: 12, color: "var(--accent)", fontWeight: 500 }}>🎤 Voice Ready</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function RecipeDetailPage() {
+      const { params } = useRouter();
+      const { allRecipes, bookmarks, toggleBookmark } = useApp();
+      const recipe = allRecipes.find(r => r.id === params.id) || allRecipes[0];
+      const [currentStep, setCurrentStep] = useState(0);
+      const [speaking, setSpeaking] = useState(false);
+      const [listening, setListening] = useState(false);
+      const [activeTimer, setActiveTimer] = useState(null);
+      const [timerVal, setTimerVal] = useState(0);
+      const timerRef = useRef(null); const recRef = useRef(null);
+      const isBookmarked = bookmarks.includes(recipe?.id);
+
+      const speak = useCallback((text) => {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.92; u.onstart = () => setSpeaking(true); u.onend = () => setSpeaking(false);
+        window.speechSynthesis.speak(u);
+      }, []);
+
+      const startListening = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { alert("Voice recognition requires Google Chrome."); return; }
+        if (window.location.protocol === "file:") {
+          alert("⚠️ Microphone blocked for local files.\n\nRun: npx serve .\nThen open the shown URL.\n\n🔊 Text-to-speech still works — click 🔊 on each step.");
+          speak(`Step ${currentStep + 1}. ${recipe.steps[currentStep]}`); return;
+        }
+        try {
+          const rec = new SR(); recRef.current = rec;
+          rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
+          rec.onresult = (e) => {
+            const t = e.results[e.results.length - 1][0].transcript.toLowerCase().trim();
+            if (t.includes("next")) setCurrentStep(s => { const ns = Math.min(s + 1, recipe.steps.length - 1); speak(`Step ${ns + 1}. ${recipe.steps[ns]}`); return ns; });
+            else if (t.includes("previous") || t.includes("back")) setCurrentStep(s => { const ns = Math.max(s - 1, 0); speak(`Step ${ns + 1}. ${recipe.steps[ns]}`); return ns; });
+            else if (t.includes("repeat")) speak(`Step ${currentStep + 1}. ${recipe.steps[currentStep]}`);
+            else if (t.includes("stop") || t.includes("pause")) { window.speechSynthesis.cancel(); rec.stop(); setListening(false); setSpeaking(false); }
+          };
+          rec.onerror = (e) => { if (e.error !== "no-speech") setListening(false); };
+          rec.onend = () => setListening(false);
+          rec.start(); setListening(true);
+          speak(`Voice guidance started. Step ${currentStep + 1}. ${recipe.steps[currentStep]}`);
+        } catch (e) { alert("Could not start voice: " + e.message); }
+      };
+
+      const stopListening = () => { recRef.current?.stop(); window.speechSynthesis.cancel(); setListening(false); setSpeaking(false); };
+      const startTimer = (mins) => {
+        if (timerRef.current) clearInterval(timerRef.current);
+        let secs = mins * 60; setTimerVal(secs); setActiveTimer(mins);
+        timerRef.current = setInterval(() => { secs--; setTimerVal(secs); if (secs <= 0) { clearInterval(timerRef.current); setActiveTimer(null); speak("Timer complete!"); } }, 1000);
+      };
+      useEffect(() => () => { timerRef.current && clearInterval(timerRef.current); recRef.current?.stop(); window.speechSynthesis.cancel(); }, []);
+      if (!recipe) return <div style={{ padding: 40 }}>Recipe not found</div>;
+      const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      const colorClass = recipe.color || "rc-0";
+
+      return (
+        <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 32px" }}>
+          <BackButton />
+          <div className={"fade-up " + colorClass} style={{ borderRadius: 20, marginBottom: 28, overflow: "hidden", border: "none" }}>
+            <div style={{ padding: "44px 40px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
+              <div>
+                <div style={{ fontSize: 60, marginBottom: 14 }}>{recipe.emoji}</div>
+                <h1 style={{ fontSize: "clamp(22px,4vw,38px)", marginBottom: 12, color: "white" }}>{recipe.name}</h1>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {[recipe.cuisine, recipe.time, recipe.difficulty].map(tag => (
+                    <span key={tag} style={{ fontSize: 12, background: "rgba(255,255,255,0.22)", borderRadius: 50, padding: "5px 14px", color: "white", fontWeight: 500 }}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <button onClick={() => toggleBookmark(recipe.id)} style={{ background: "rgba(255,255,255,0.2)", border: "1.5px solid rgba(255,255,255,0.4)", color: "white", borderRadius: 50, padding: "9px 18px", cursor: "pointer", fontSize: 13, fontWeight: 500, fontFamily: "'DM Sans',sans-serif", display: "flex", alignItems: "center", gap: 7 }}>
+                  {isBookmarked ? "❤️ Saved" : "🤍 Save"}
+                </button>
+                <button onClick={listening ? stopListening : startListening} style={{ background: "white", border: "none", color: "var(--accent)", borderRadius: 50, padding: "9px 18px", cursor: "pointer", fontSize: 13, fontWeight: 600, fontFamily: "'DM Sans',sans-serif", display: "flex", alignItems: "center", gap: 7 }}>
+                  {listening ? "⏹ Stop" : "🎤 Voice Guide"}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {(speaking || listening) && (
+            <div style={{ background: "rgba(200,85,42,0.1)", border: "1px solid rgba(200,85,42,0.3)", borderRadius: 12, padding: "13px 20px", marginBottom: 22, display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ display: "flex", gap: 3, alignItems: "flex-end", height: 24 }}>
+                {[0, 1, 2, 3].map(i => <div key={i} style={{ width: 4, borderRadius: 2, background: "var(--accent)", animation: `wave 0.75s ${i * 0.14}s ease-in-out infinite` }} />)}
+              </div>
+              <span style={{ fontSize: 14, color: "var(--accent)", fontWeight: 500 }}>
+                {speaking ? `Reading Step ${currentStep + 1}...` : "🎤 Listening — say: Next, Previous, Repeat, or Stop"}
+              </span>
+            </div>
+          )}
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 260px", gap: 24, alignItems: "start" }}>
+            <div>
+              <h2 style={{ fontSize: 22, marginBottom: 16 }}>Step-by-Step</h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {recipe.steps.map((step, i) => (
+                  <div key={i} onClick={() => setCurrentStep(i)} style={{
+                    padding: "18px 22px", borderRadius: 14, cursor: "pointer",
+                    borderLeft: `4px solid ${currentStep === i ? "var(--accent)" : "transparent"}`,
+                    background: currentStep === i ? "rgba(200,85,42,0.05)" : "var(--card)",
+                    border: `1px solid ${currentStep === i ? "rgba(200,85,42,0.25)" : "var(--border)"}`,
+                    borderLeft: `4px solid ${currentStep === i ? "var(--accent)" : "transparent"}`,
+                    transition: "all 0.18s"
+                  }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+                      <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+                        <span style={{ minWidth: 30, height: 30, borderRadius: "50%", background: currentStep === i ? "var(--accent)" : "var(--bg2)", color: currentStep === i ? "white" : "var(--text2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0, marginTop: 2 }}>{i + 1}</span>
+                        <p style={{ fontSize: 14, lineHeight: 1.75, color: "var(--text)" }}>{step}</p>
+                      </div>
+                      <button onClick={e => { e.stopPropagation(); speak(`Step ${i + 1}. ${step}`); setCurrentStep(i); }} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 17, flexShrink: 0, opacity: 0.65 }}>🔊</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
+                <button className="btn btn-ghost" onClick={() => currentStep > 0 && setCurrentStep(s => s - 1)} disabled={currentStep === 0} style={{ flex: 1, justifyContent: "center" }}>← Previous</button>
+                <button className="btn btn-primary" onClick={() => { if (currentStep < recipe.steps.length - 1) { const ns = currentStep + 1; setCurrentStep(ns); speak(`Step ${ns + 1}. ${recipe.steps[ns]}`); } }} disabled={currentStep === recipe.steps.length - 1} style={{ flex: 1, justifyContent: "center" }}>Next →</button>
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14, position: "sticky", top: 80 }}>
+              <div className="card" style={{ padding: 20 }}>
+                <h3 style={{ fontSize: 15, marginBottom: 14 }}>🛒 Ingredients</h3>
+                {recipe.ingredients.map((ing, i) => (
+                  <div key={i} style={{ padding: "6px 0", borderBottom: "1px solid var(--border)", fontSize: 13, color: "var(--text2)", display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />{ing}
+                  </div>
+                ))}
+              </div>
+              <div className="card" style={{ padding: 20 }}>
+                <h3 style={{ fontSize: 15, marginBottom: 14 }}>⏱️ Timer</h3>
+                {activeTimer ? (
+                  <div style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: 38, fontWeight: 700, color: "var(--accent)", fontFamily: "'Playfair Display',serif", marginBottom: 10 }}>{fmtTime(timerVal)}</div>
+                    <button className="btn btn-ghost" onClick={() => { clearInterval(timerRef.current); setActiveTimer(null); }} style={{ width: "100%", justifyContent: "center", fontSize: 13 }}>Cancel</button>
+                  </div>
+                ) : (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                    {[1, 3, 5, 10, 15].map(m => <button key={m} className="btn btn-ghost" onClick={() => startTimer(m)} style={{ justifyContent: "center", fontSize: 13 }}>{m} min</button>)}
+                  </div>
+                )}
+              </div>
+              <div className="card" style={{ padding: 20, background: "rgba(200,85,42,0.04)" }}>
+                <h3 style={{ fontSize: 14, marginBottom: 10, color: "var(--accent)" }}>🎤 Voice Commands</h3>
+                {[["Next", "Next step"], ["Previous", "Go back"], ["Repeat", "Hear again"], ["Stop", "End guidance"]].map(([cmd, desc]) => (
+                  <div key={cmd} style={{ display: "flex", justifyContent: "space-between", marginBottom: 7 }}>
+                    <span style={{ fontSize: 12, fontWeight: 600 }}>"{cmd}"</span>
+                    <span style={{ fontSize: 11, color: "var(--text3)" }}>{desc}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function DeletableRecipeCard({ recipe, index = 0 }) {
+      const { bookmarks, toggleBookmark, deleteRecipe } = useApp();
+      const { navigate } = useRouter();
+      const isBookmarked = bookmarks.includes(recipe.id);
+      const colorClass = recipe.color || ["rc-0", "rc-1", "rc-2", "rc-3", "rc-4", "rc-5"][index % 6];
+      const [confirmDelete, setConfirmDelete] = useState(false);
+      const speak = (e) => {
+        e.stopPropagation();
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(`${recipe.name}. A ${recipe.cuisine} dish. Takes ${recipe.time}.`);
+          u.rate = 0.95; window.speechSynthesis.speak(u);
+        }
+      };
+      const handleDelete = (e) => {
+        e.stopPropagation();
+        if (confirmDelete) {
+          deleteRecipe(recipe.id);
+        } else {
+          setConfirmDelete(true);
+          setTimeout(() => setConfirmDelete(false), 3000);
+        }
+      };
+      return (
+        <div style={{ position: "relative", borderRadius: 18 }}>
+
+          <button onClick={handleDelete}
+            title={confirmDelete ? "Click again to confirm delete" : "Delete recipe"}
+            style={{
+              position: "absolute", top: 10, right: 10, zIndex: 20,
+              width: 32, height: 32, borderRadius: "50%",
+              background: confirmDelete ? "#d04040" : "rgba(30,10,0,0.55)",
+              border: confirmDelete ? "2px solid white" : "none",
+              cursor: "pointer", fontSize: 15, color: "white",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              transition: "all 0.2s", boxShadow: "0 2px 8px rgba(0,0,0,0.3)"
+            }}>
+            {confirmDelete ? "✓" : "🗑️"}
+          </button>
+          {confirmDelete && (
+            <div style={{ position: "absolute", top: 46, right: 8, zIndex: 20, background: "#d04040", color: "white", fontSize: 11, padding: "5px 10px", borderRadius: 8, whiteSpace: "nowrap", fontFamily: "DM Sans,sans-serif", boxShadow: "0 2px 8px rgba(0,0,0,0.2)" }}>
+              Tap again to confirm
+            </div>
+          )}
+
+          <div onClick={() => navigate("/recipe/" + recipe.id)}
+            style={{ background: "var(--card)", borderRadius: 18, boxShadow: "var(--shadow)", border: "1px solid var(--border)", overflow: "hidden", cursor: "pointer", transition: "transform 0.2s, box-shadow 0.2s" }}
+            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.boxShadow = "var(--shadow-lg)"; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "var(--shadow)"; }}>
+            <div className={colorClass} style={{ height: 165, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64 }}>{recipe.emoji}</div>
+            <div style={{ padding: "15px 17px 17px" }}>
+              <h3 style={{ fontSize: 16, marginBottom: 4, lineHeight: 1.3, fontFamily: "Playfair Display,serif" }}>{recipe.name}</h3>
+              <p style={{ fontSize: 12, color: "var(--text3)", marginBottom: 13 }}>{recipe.cuisine} · {recipe.time} · {recipe.difficulty}</p>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <button onClick={e => { e.stopPropagation(); toggleBookmark(recipe.id); }}
+                  style={{ background: "none", border: "1.5px solid var(--border)", borderRadius: "50%", width: 34, height: 34, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {isBookmarked ? "❤️" : "🤍"}
+                </button>
+                <button onClick={speak}
+                  style={{ background: "none", border: "1.5px solid var(--border)", borderRadius: "50%", width: 34, height: 34, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  🔊
+                </button>
+              </div>
+
+              <button onClick={handleDelete} style={{
+                marginTop: 10, width: "100%", padding: "8px", borderRadius: 10,
+                border: confirmDelete ? "1.5px solid #d04040" : "1.5px solid #f0c0c0",
+                background: confirmDelete ? "#d04040" : "#fff5f5",
+                color: confirmDelete ? "white" : "#d04040",
+                cursor: "pointer", fontSize: 13, fontWeight: 600,
+                fontFamily: "DM Sans,sans-serif", transition: "all 0.2s",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6
+              }}>
+                {confirmDelete ? "✓ Tap to confirm delete" : "🗑️ Delete Recipe"}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+
+    function ProfilePage() {
+      const { user, logout, bookmarks, customRecipes, allRecipes } = useApp();
+      const { navigate } = useRouter();
+      const [editing, setEditing] = useState(false);
+      const [name, setName] = useState(user?.name || "");
+      if (!user) return (
+        <div style={{ maxWidth: 500, margin: "80px auto", padding: 24, textAlign: "center" }}>
+          <BackButton />
+          <div className="card" style={{ padding: "48px 32px" }}>
+            <div style={{ fontSize: 64, marginBottom: 20 }}>👨‍🍳</div>
+            <h2 style={{ fontSize: 24, marginBottom: 12 }}>Not logged in</h2>
+            <p style={{ color: "var(--text3)", marginBottom: 24 }}>Login to see your profile</p>
+            <button className="btn btn-primary" onClick={() => navigate("/login")} style={{ padding: "12px 32px" }}>Login</button>
+          </div>
+        </div>
+      );
+      const bookmarkedRecipes = allRecipes.filter(r => bookmarks.includes(r.id));
+      return (
+        <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 32px" }}>
+          <BackButton />
+          <div className="card fade-up" style={{ padding: "36px", marginBottom: 28, display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ width: 80, height: 80, borderRadius: "50%", background: "var(--accent)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 700, flexShrink: 0 }}>{user.avatar}</div>
+            <div style={{ flex: 1 }}>
+              {editing ? (
+                <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 8 }}>
+                  <input value={name} onChange={e => setName(e.target.value)} style={{ maxWidth: 240, fontSize: 18 }} />
+                  <button className="btn btn-primary" onClick={() => setEditing(false)} style={{ padding: "8px 16px" }}>Save</button>
+                </div>
+              ) : <h2 style={{ fontSize: 26, marginBottom: 5 }}>{user.name}</h2>}
+              <p style={{ color: "var(--text3)", marginBottom: 10, fontSize: 14 }}>{user.email}</p>
+              <div style={{ display: "flex", gap: 16 }}>
+                <span style={{ fontSize: 13, color: "var(--text2)" }}>❤️ {bookmarkedRecipes.length} Saved</span>
+                <span style={{ fontSize: 13, color: "var(--text2)" }}>🍴 {customRecipes.length} Created</span>
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <button className="btn btn-ghost" onClick={() => setEditing(e => !e)} style={{ fontSize: 13 }}>✏️ Edit</button>
+              <button className="btn btn-ghost" onClick={() => { logout(); navigate("/"); }} style={{ fontSize: 13, color: "#d04040", borderColor: "#f0c0c0" }}>🚪 Logout</button>
+            </div>
+          </div>
+          <div style={{ marginBottom: 36 }}>
+            <h2 style={{ fontSize: 20, marginBottom: 16 }}>❤️ Saved Recipes</h2>
+            {bookmarkedRecipes.length === 0 ? (
+              <div className="card" style={{ padding: "36px", textAlign: "center", color: "var(--text3)" }}>
+                <p>No saved recipes yet.</p>
+                <button className="btn btn-primary" onClick={() => navigate("/recipes")} style={{ marginTop: 16 }}>Browse Recipes</button>
+              </div>
+            ) : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 18 }}>{bookmarkedRecipes.map((r, i) => <RecipeCard key={r.id} recipe={r} index={i} />)}</div>}
+          </div>
+          <div>
+            <h2 style={{ fontSize: 20, marginBottom: 16 }}>🍴 Your Recipes</h2>
+            <p style={{ fontSize: 13, color: "var(--text3)", marginBottom: 16 }}>Click 🗑 on a card to delete. Click again to confirm.</p>
+            {customRecipes.length === 0 ? (
+              <div className="card" style={{ padding: "36px", textAlign: "center", color: "var(--text3)" }}>
+                <p>No recipes created yet.</p>
+                <button className="btn btn-primary" onClick={() => navigate("/add-recipe")} style={{ marginTop: 16 }}>+ Add Recipe</button>
+              </div>
+            ) : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 18 }}>{customRecipes.map((r, i) => <DeletableRecipeCard key={r.id} recipe={r} index={i} />)}</div>}
+          </div>
+        </div>
+      );
+    }
+
+
+    function AppContent() {
+      const { path } = useRouter();
+      const render = () => {
+        if (path === "/") return <HomePage />;
+        if (path === "/login") return <LoginPage />;
+        if (path === "/recipes") return <RecipesPage />;
+        if (path === "/add-recipe") return <AddRecipePage />;
+        if (path === "/recipe/:id") return <RecipeDetailPage />;
+        if (path === "/profile") return <ProfilePage />;
+        return <HomePage />;
+      };
+      return <div><Navbar /><main>{render()}</main></div>;
+    }
+
+    function App() {
+      return <Router><AppProvider><AppContent /></AppProvider></Router>;
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+
+</html>
